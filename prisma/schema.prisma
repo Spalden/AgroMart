@@ -1,0 +1,91 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  FARMER
+  BUYER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  phone     String?
+  password  String
+  role      Role     @default(BUYER)
+
+  // Relations
+  products  Product[]
+  orders    Order[]   @relation("BuyerOrders")   // if role=BUYER
+}
+
+// list of category
+enum CategoryList {
+  VEGETABLE
+  FRUITS
+
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  image       String
+  description String?
+  price       Float
+  stock       Int
+  farmerId String
+  farmer   User     @relation(fields:[farmerId], references: [id])
+  category   CategoryList @default(VEGETABLE)
+  orderItems OrderItem[]
+}
+
+model Order {
+  id        String       @id @default(cuid())
+  buyerId   String
+  total     Float
+  status    OrderStatus  @default(PENDING)
+  createdAt DateTime     @default(now())
+
+  // Relations
+  buyer User @relation("BuyerOrders", fields: [buyerId], references: [id])
+  items OrderItem[]
+}
+
+model Offer {
+  id        String     @id @default(cuid())
+  title     String
+  details   String
+  discount  Float
+  startDate DateTime
+  endDate   DateTime
+  createdAt DateTime @default(now())
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float
+
+  // Relations
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}

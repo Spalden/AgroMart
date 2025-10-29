@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "agromart",
   "main": "expo-router/entry",
   "version": "1.0.0",
@@ -51,4 +52,32 @@
     "typescript": "~5.8.3"
   },
   "private": true
+=======
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Agromart backend with Prisma + Express",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:studio": "prisma studio"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.0.0",
+    "bcrypt": "^5.1.1",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0",
+    "prisma": "^5.0.0"
+  }
+>>>>>>> ac25d21 (inital command)
 }
